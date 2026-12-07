@@ -23,7 +23,6 @@ h3{font-size:20px}
 a{color:inherit}
 section{padding-block:56px}
 .eye{font-size:14px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin:0 0 8px}
-.demo{background:var(--cream);font-size:15px;text-align:center;padding:6px 16px}
 header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--dark);color:#fff}
 header .w{display:flex;flex-wrap:wrap;align-items:center;gap:4px 24px;padding-block:12px}
 .logo{font-size:22px;font-weight:700;text-decoration:none;margin-right:auto}
@@ -98,7 +97,6 @@ textarea{font:inherit;width:100%;min-height:150px;padding:12px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
 /* restyle mengikuti referensi */
-.demo{font-size:14px}
 header{position:absolute;top:auto;left:0;right:0;background:transparent;border-bottom:1px solid #ffffff55}
 header .w{max-width:1760px;min-height:83px}
 .logo{font-size:24px;margin-right:0}
@@ -224,7 +222,6 @@ footer.site{padding-block:72px 128px}footer.site b{display:block;margin-bottom:1
 @media(max-width:860px){.specials{grid-template-columns:1fr}.hero h1 br{display:none}.step h3{font-size:25px}}
 </style>
 
-<div class="demo">Website contoh untuk portofolio. Showroom, stok, harga, dan testimoni bersifat fiktif. Foto mobil hanya contoh sementara.</div>
 <div style="position:relative"><header><div class="w">
  <a class="logo" href="#beranda">Alana Showroom</a>
  <nav><a href="#beranda">Beranda</a><a href="#stok">Stok Mobil</a><a href="#spesial">Mobil Spesial</a><a href="#kenapa">Kenapa Alana</a><a href="#testimoni">Testimoni</a><a href="#kontak">Kontak</a></nav>
@@ -370,7 +367,7 @@ footer.site{padding-block:72px 128px}footer.site b{display:block;margin-bottom:1
 .hero{background:linear-gradient(135deg,#3d4349,#1f2124 62%,#121315)}
 .hero::before{background:radial-gradient(ellipse 55% 45% at 32% 78%,#ffffff26,transparent 70%)}
 .heroCar{display:block;width:100%;max-width:640px;margin-top:48px;filter:drop-shadow(0 26px 22px #000a)}
-.cta{background:linear-gradient(#2b2e33,#141517)}.cta::before{display:none}
+.cta{background:linear-gradient(#000a,#000b),url("foto/jual-bg.webp") center/cover #141517}.cta::before{display:none}
 .pic{background:#fff}
 .pic img{object-fit:contain;padding:6% 5%;filter:drop-shadow(0 12px 10px #00000026)}
 .ball .slide .pic{border:0;box-shadow:none;background:transparent}
@@ -518,7 +515,9 @@ function route(scroll=true){
  if(c||st||!h)window.scrollTo(0,0);else document.getElementById(h)?.scrollIntoView();
 }
 addEventListener("hashchange",()=>route());
-(function(){const hc=CARS.find(c=>c.id==PENGATURAN.hero_id)||CARS[0];const im=$("#heroCar");im.src=hc.foto[0]||"";im.alt=nama(hc);const bt=$("#heroBtn");if(bt){bt.href="#mobil-"+hc.id;bt.textContent="Lihat "+hc.model.split(" ")[0];}})();
+(function(){const im=$("#heroCar"),bt=$("#heroBtn");const hc=CARS.find(c=>c.id==PENGATURAN.hero_id);
+im.src=PENGATURAN.hero_foto||(hc&&hc.foto[0])||"";im.alt=PENGATURAN.hero_alt||(hc?nama(hc):"");
+if(hc&&bt){bt.href="#mobil-"+hc.id;bt.textContent="Lihat "+hc.model.split(" ")[0];}else if(bt){bt.hidden=true;}})();
 render();route();
 </script>
 
