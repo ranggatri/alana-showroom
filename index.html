@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" type="image/png" href="foto/favicon.png">
 <meta name="description" content="Contoh website showroom mobil bekas: cari stok, detail, simulasi kredit, dan pembanding.">
 <style>:root{color-scheme:light}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 </head>
@@ -231,7 +232,7 @@ footer.site{padding-block:72px 128px}footer.site b{display:block;margin-bottom:1
 <main id="home">
 <div class="hero" id="beranda"><div class="w">
  <div><p class="eye">Stok terbaru</p><h1>Temukan Mobil <br>yang Pas untuk Anda</h1>
-  <div class="heroBtns"><a class="btn white" href="#stok">Lihat Semua</a><a class="btn" id="heroBtn" href="#mobil-veloz">Lihat Veloz</a></div><img class="heroCar" id="heroCar" alt=""></div>
+  <div class="heroBtns"><a class="btn white" href="#stok">Lihat Semua</a><a class="btn" id="heroBtn" href="#mobil-veloz">Lihat Veloz</a></div></div>
  <form class="panel" id="cari"><h2>Cari Mobil Anda</h2>
   <div class="field"><label for="hMerek">Merek</label><select id="hMerek"></select></div>
   <div class="field"><label for="hModel">Model</label><select id="hModel"></select></div>
@@ -364,8 +365,9 @@ footer.site{padding-block:72px 128px}footer.site b{display:block;margin-bottom:1
 @media(prefers-reduced-motion:reduce){.ball .slide{transition:none}}
 @media(max-width:860px){#home #spesial+#terbaru{padding-top:0}#spesial h2{margin-bottom:48px}}
 /* foto tanpa latar */
-.hero{background:linear-gradient(135deg,#3d4349,#1f2124 62%,#121315)}
-.hero::before{background:radial-gradient(ellipse 55% 45% at 32% 78%,#ffffff26,transparent 70%)}
+.hero{background:#1f2124 url("foto/hero-bg.webp") center 30%/cover no-repeat}
+.hero::before{background:linear-gradient(90deg,#000b,#0002 55%,#0004)}
+.panel{background:#00000014}.panel h2,.panel label{text-shadow:0 1px 6px #000a}
 .heroCar{display:block;width:100%;max-width:640px;margin-top:48px;filter:drop-shadow(0 26px 22px #000a)}
 .cta{background:linear-gradient(#000a,#000b),url("foto/jual-bg.webp") center/cover #141517}.cta::before{display:none}
 .pic{background:#fff}
@@ -515,9 +517,7 @@ function route(scroll=true){
  if(c||st||!h)window.scrollTo(0,0);else document.getElementById(h)?.scrollIntoView();
 }
 addEventListener("hashchange",()=>route());
-(function(){const im=$("#heroCar"),bt=$("#heroBtn");const hc=CARS.find(c=>c.id==PENGATURAN.hero_id);
-im.src=PENGATURAN.hero_foto||(hc&&hc.foto[0])||"";im.alt=PENGATURAN.hero_alt||(hc?nama(hc):"");
-if(hc&&bt){bt.href="#mobil-"+hc.id;bt.textContent="Lihat "+hc.model.split(" ")[0];}else if(bt){bt.hidden=true;}})();
+(function(){const bt=$("#heroBtn"),hc=CARS.find(c=>c.id==PENGATURAN.hero_id);if(hc&&bt){bt.href="#mobil-"+hc.id;bt.textContent="Lihat "+hc.model.split(" ")[0];}else if(bt){bt.hidden=true;}})();
 render();route();
 </script>
 

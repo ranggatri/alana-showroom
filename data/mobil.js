@@ -16,8 +16,7 @@
 const PENGATURAN = {
   wa: "",          // nomor WhatsApp format 62812xxxxxxx. Kosong = mode contoh
   bunga: 7,        // % flat per tahun untuk simulasi kredit (angka contoh)
-  hero_foto: "foto/hero.webp",  // foto besar di halaman depan (PNG/WebP latar transparan paling bagus)
-  hero_alt: "Hyundai Creta",    // keterangan foto
+  
   hero_id: ""                   // isi id mobil stok jika ingin tombol "Lihat ..." mengarah ke mobil itu; kosong = tombol disembunyikan
 };
 
